@@ -3,7 +3,7 @@ import csv, pathlib
 import numpy as np
 from simulate import run
 
-KP, KI, KD = 3.0, 1.5, 1.5          # <-- À ALIGNER sur les constantes SCADE
+KP, KI, KD = 2.0, 1.5, 1.0          # Aligné sur les constantes SCADE et tests/*.py         # <-- À ALIGNER sur les constantes SCADE
 OUT = pathlib.Path(__file__).parent.parent / "docs" / "vectors"
 OUT.mkdir(parents=True, exist_ok=True)
 
