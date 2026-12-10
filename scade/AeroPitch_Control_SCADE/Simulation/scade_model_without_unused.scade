@@ -1,0 +1,1605 @@
+
+package PID_Control
+
+   const
+      #pragma ed <Constant oid="!ed/49d9/57D0/3B14/6b09ddf864ca"/>
+#end
+
+DT : float64 = 0.01;
+      #pragma ed <Constant oid="!ed/4a0f/57D0/3B14/6b09de5a35d7"/>
+#end
+
+Alpha : float64 = 0.16666666666666666;
+      #pragma ed <Constant oid="!ed/4a81/22A4/A2C/6b0f22473d64"/>
+#end
+
+d_f0 : float64 = 0.0;
+      #pragma ed <Constant oid="!ed/4a8a/22A4/A2C/6b0f22614e9c"/>
+#end
+
+i0 : float64 = 0.0;
+      #pragma ed <Constant oid="!ed/49e2/57D0/3B14/6b09de101468"/>
+#end
+
+Kp : float64 = 2.0;
+      #pragma ed <Constant oid="!ed/49eb/57D0/3B14/6b09de21672c"/>
+#end
+
+Ki : float64 = 1.5;
+      #pragma ed <Constant oid="!ed/49f4/57D0/3B14/6b09de2c1600"/>
+#end
+
+Kd : float64 = 1.0;
+      #pragma ed <Constant oid="!ed/4a06/57D0/3B14/6b09de4a6799"/>
+#end
+
+U_max : float64 = 25.0;
+      #pragma ed <Constant oid="!ed/49fd/57D0/3B14/6b09de3b6bc9"/>
+#end
+
+U_min : float64 = -25.0;
+
+node #pragma ed <Operator oid="!ed/49bc/57D0/3B14/6b09dd645fed">
+	<diagrams>
+		<NetDiagram name="PitchController_1" landscape="true" format="A4 (210 297)" oid="!ed/49bd/57D0/3B14/6b09dd6439fd">
+			<presentationElements>
+				<EquationGE presentable="!ed/4ac3/57D0/3B14/6b09e46abf1">
+					<position>
+						<Point x="2350" y="318"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4ac9/57D0/3B14/6b09e46c2fc8">
+					<position>
+						<Point x="2307" y="974"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4acf/57D0/3B14/6b09e47e2442">
+					<position>
+						<Point x="7789" y="699"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4ad6/57D0/3B14/6b09e4b83dc2">
+					<position>
+						<Point x="4847" y="614"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4ac3/57D0/3B14/6b09e46abf1" dstEquation="!ed/4ad6/57D0/3B14/6b09e4b83dc2">
+					<positions>
+						<Point x="2604" y="572"/>
+						<Point x="3725" y="572"/>
+						<Point x="3725" y="826"/>
+						<Point x="4847" y="826"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4ac9/57D0/3B14/6b09e46c2fc8" dstEquation="!ed/4ad6/57D0/3B14/6b09e4b83dc2">
+					<positions>
+						<Point x="2561" y="1228"/>
+						<Point x="3725" y="1228"/>
+						<Point x="3725" y="1058"/>
+						<Point x="4847" y="1058"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4ad6/57D0/3B14/6b09e4b83dc2" dstEquation="!ed/4acf/57D0/3B14/6b09e47e2442">
+					<positions>
+						<Point x="5863" y="953"/>
+						<Point x="6816" y="953"/>
+						<Point x="6816" y="953"/>
+						<Point x="7789" y="953"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4adc/57D0/3B14/6b09e509cb5">
+					<position>
+						<Point x="18246" y="5440"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4ae2/57D0/3B14/6b09e50e3e87">
+					<position>
+						<Point x="16277" y="6435"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4af9/57D0/3B14/6b0a15454723">
+					<position>
+						<Point x="14796" y="5355"/>
+					</position>
+					<size>
+						<Size width="1016" height="657"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4aff/57D0/3B14/6b0a1552747a">
+					<position>
+						<Point x="13970" y="5440"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4aff/57D0/3B14/6b0a1552747a" dstEquation="!ed/4af9/57D0/3B14/6b0a15454723">
+					<positions>
+						<Point x="14224" y="5694"/>
+						<Point x="14309" y="5694"/>
+						<Point x="14309" y="5694"/>
+						<Point x="14796" y="5694"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b05/57D0/3B14/6b0a166e37d3">
+					<position>
+						<Point x="10372" y="3556"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b0c/57D0/3B14/6b0a168e6687">
+					<position>
+						<Point x="2201" y="2180"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b12/57D0/3B14/6b0a16922475">
+					<position>
+						<Point x="2392" y="3683"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b1d/57D0/3B14/6b0a1e6b68fe">
+					<position>
+						<Point x="4043" y="2752"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b0c/57D0/3B14/6b0a168e6687" dstEquation="!ed/4b1d/57D0/3B14/6b0a1e6b68fe">
+					<positions>
+						<Point x="2455" y="2434"/>
+						<Point x="3239" y="2434"/>
+						<Point x="3239" y="2963"/>
+						<Point x="4043" y="2963"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b12/57D0/3B14/6b0a16922475" dstEquation="!ed/4b1d/57D0/3B14/6b0a1e6b68fe">
+					<positions>
+						<Point x="2646" y="3937"/>
+						<Point x="3344" y="3937"/>
+						<Point x="3344" y="3196"/>
+						<Point x="4043" y="3196"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b23/57D0/3B14/6b0a1e7b2b24">
+					<position>
+						<Point x="5863" y="2752"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b1d/57D0/3B14/6b0a1e6b68fe" dstEquation="!ed/4b23/57D0/3B14/6b0a1e7b2b24">
+					<positions>
+						<Point x="5059" y="3090"/>
+						<Point x="5461" y="3090"/>
+						<Point x="5461" y="3090"/>
+						<Point x="5863" y="3090"/>
+					</positions>
+				</Edge>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4b29/57D0/3B14/6b0a1e8b35">
+					<position>
+						<Point x="5546" y="4868"/>
+					</position>
+					<size>
+						<Size width="169" height="297"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b2f/57D0/3B14/6b0a1e9218ac">
+					<position>
+						<Point x="7789" y="3471"/>
+					</position>
+					<size>
+						<Size width="1016" height="657"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b23/57D0/3B14/6b0a1e7b2b24" dstEquation="!ed/4b2f/57D0/3B14/6b0a1e9218ac">
+					<positions>
+						<Point x="6879" y="3090"/>
+						<Point x="7324" y="3090"/>
+						<Point x="7324" y="3683"/>
+						<Point x="7789" y="3683"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b29/57D0/3B14/6b0a1e8b35" dstEquation="!ed/4b2f/57D0/3B14/6b0a1e9218ac">
+					<positions>
+						<Point x="5715" y="5017"/>
+						<Point x="6752" y="5017"/>
+						<Point x="6752" y="3916"/>
+						<Point x="7789" y="3916"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b2f/57D0/3B14/6b0a1e9218ac" dstEquation="!ed/4b05/57D0/3B14/6b0a166e37d3">
+					<positions>
+						<Point x="8805" y="3810"/>
+						<Point x="10245" y="3810"/>
+						<Point x="10245" y="3810"/>
+						<Point x="10372" y="3810"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4a29/22A4/A2C/6b0f20b1465f">
+					<position>
+						<Point x="16447" y="5186"/>
+					</position>
+					<size>
+						<Size width="1016" height="1016"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4af9/57D0/3B14/6b0a15454723" dstEquation="!ed/4a29/22A4/A2C/6b0f20b1465f">
+					<positions>
+						<Point x="15812" y="5694"/>
+						<Point x="16129" y="5694"/>
+						<Point x="16129" y="5694"/>
+						<Point x="16447" y="5694"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4ae2/57D0/3B14/6b09e50e3e87" dstEquation="!ed/4a29/22A4/A2C/6b0f20b1465f">
+					<positions>
+						<Point x="16531" y="6689"/>
+						<Point x="16955" y="6689"/>
+						<Point x="16955" y="6202"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a29/22A4/A2C/6b0f20b1465f" dstEquation="!ed/4adc/57D0/3B14/6b09e509cb5">
+					<positions>
+						<Point x="17463" y="5694"/>
+						<Point x="18098" y="5694"/>
+						<Point x="18098" y="5694"/>
+						<Point x="18246" y="5694"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4a30/22A4/A2C/6b0f20e224d9">
+					<position>
+						<Point x="8805" y="6900"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a37/22A4/A2C/6b0f20ec6c3d">
+					<position>
+						<Point x="6625" y="8022"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4a3d/22A4/A2C/6b0f21414">
+					<position>
+						<Point x="2540" y="7620"/>
+					</position>
+					<size>
+						<Size width="170" height="296"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a49/22A4/A2C/6b0f21517acd">
+					<position>
+						<Point x="2709" y="6519"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a4b/22A4/A2C/6b0f21573dc1">
+					<position>
+						<Point x="1799" y="5376"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a51/22A4/A2C/6b0f215e7ddb">
+					<position>
+						<Point x="3387" y="5503"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a4b/22A4/A2C/6b0f21573dc1" dstEquation="!ed/4a51/22A4/A2C/6b0f215e7ddb">
+					<positions>
+						<Point x="2053" y="5630"/>
+						<Point x="2709" y="5630"/>
+						<Point x="2709" y="5715"/>
+						<Point x="3387" y="5715"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4a49/22A4/A2C/6b0f21517acd" dstEquation="!ed/4a51/22A4/A2C/6b0f215e7ddb">
+					<positions>
+						<Point x="2963" y="6773"/>
+						<Point x="3175" y="6773"/>
+						<Point x="3175" y="5948"/>
+						<Point x="3387" y="5948"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4a57/22A4/A2C/6b0f217238c">
+					<position>
+						<Point x="5482" y="6181"/>
+					</position>
+					<size>
+						<Size width="1032" height="651"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a51/22A4/A2C/6b0f215e7ddb" dstEquation="!ed/4a57/22A4/A2C/6b0f217238c">
+					<positions>
+						<Point x="4403" y="5842"/>
+						<Point x="4932" y="5842"/>
+						<Point x="4932" y="6371"/>
+						<Point x="5482" y="6371"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4a3d/22A4/A2C/6b0f21414" dstEquation="!ed/4a57/22A4/A2C/6b0f217238c">
+					<positions>
+						<Point x="2709" y="7768"/>
+						<Point x="4890" y="7768"/>
+						<Point x="4890" y="6604"/>
+						<Point x="5482" y="6604"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4a5d/22A4/A2C/6b0f21d824b5">
+					<position>
+						<Point x="7303" y="6816"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a57/22A4/A2C/6b0f217238c" dstEquation="!ed/4a5d/22A4/A2C/6b0f21d824b5">
+					<positions>
+						<Point x="6498" y="6498"/>
+						<Point x="6900" y="6498"/>
+						<Point x="6900" y="7027"/>
+						<Point x="7303" y="7027"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4a37/22A4/A2C/6b0f20ec6c3d" dstEquation="!ed/4a5d/22A4/A2C/6b0f21d824b5">
+					<positions>
+						<Point x="6879" y="8276"/>
+						<Point x="7091" y="8276"/>
+						<Point x="7091" y="7260"/>
+						<Point x="7303" y="7260"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a5d/22A4/A2C/6b0f21d824b5" dstEquation="!ed/4a30/22A4/A2C/6b0f20e224d9">
+					<positions>
+						<Point x="8319" y="7154"/>
+						<Point x="8551" y="7154"/>
+						<Point x="8551" y="7154"/>
+						<Point x="8805" y="7154"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4a63/22A4/A2C/6b0f22087f30">
+					<position>
+						<Point x="13356" y="1228"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a69/22A4/A2C/6b0f220a7886">
+					<position>
+						<Point x="18013" y="1228"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a74/22A4/A2C/6b0f220f29f9">
+					<position>
+						<Point x="16150" y="974"/>
+					</position>
+					<size>
+						<Size width="1016" height="1016"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a7e/22A4/A2C/6b0f2212f5">
+					<position>
+						<Point x="14542" y="1143"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4a93/22A4/A2C/6b0f227b640a">
+					<position>
+						<Point x="16320" y="2477"/>
+					</position>
+					<size>
+						<Size width="170" height="296"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4a9e/22A4/A2C/6b0f2288c3a">
+					<position>
+						<Point x="14669" y="3260"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4aa8/22A4/A2C/6b0f228be48">
+					<position>
+						<Point x="16447" y="3090"/>
+					</position>
+					<size>
+						<Size width="1016" height="1016"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4aaa/22A4/A2C/6b0f229a2ec9">
+					<position>
+						<Point x="18352" y="3344"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4aa8/22A4/A2C/6b0f228be48" dstEquation="!ed/4aaa/22A4/A2C/6b0f229a2ec9">
+					<positions>
+						<Point x="17463" y="3598"/>
+						<Point x="18436" y="3598"/>
+						<Point x="18436" y="3598"/>
+						<Point x="18352" y="3598"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4a93/22A4/A2C/6b0f227b640a" dstEquation="!ed/4a74/22A4/A2C/6b0f220f29f9">
+					<positions>
+						<Point x="16489" y="2625"/>
+						<Point x="16658" y="2625"/>
+						<Point x="16658" y="1990"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a63/22A4/A2C/6b0f22087f30" dstEquation="!ed/4a7e/22A4/A2C/6b0f2212f5">
+					<positions>
+						<Point x="13610" y="1482"/>
+						<Point x="14076" y="1482"/>
+						<Point x="14076" y="1482"/>
+						<Point x="14542" y="1482"/>
+					</positions>
+				</Edge>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4ab1/22A4/A2C/6b0f22c43ceb">
+					<position>
+						<Point x="16595" y="4678"/>
+					</position>
+					<size>
+						<Size width="170" height="297"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4ab1/22A4/A2C/6b0f22c43ceb" dstEquation="!ed/4aa8/22A4/A2C/6b0f228be48">
+					<positions>
+						<Point x="16764" y="4826"/>
+						<Point x="16955" y="4826"/>
+						<Point x="16955" y="4106"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4ab7/22A4/A2C/6b0f22cc69e">
+					<position>
+						<Point x="13272" y="3344"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4ab7/22A4/A2C/6b0f22cc69e" dstEquation="!ed/4a9e/22A4/A2C/6b0f2288c3a">
+					<positions>
+						<Point x="13526" y="3598"/>
+						<Point x="14097" y="3598"/>
+						<Point x="14097" y="3598"/>
+						<Point x="14669" y="3598"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4abd/22A4/A2C/6b0f22d871bf">
+					<position>
+						<Point x="8615" y="10054"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4ac4/22A4/A2C/6b0f22ea1b6f">
+					<position>
+						<Point x="1884" y="8446"/>
+					</position>
+					<size>
+						<Size width="169" height="297"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4aca/22A4/A2C/6b0f22ef2063">
+					<position>
+						<Point x="1736" y="8954"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4ad0/22A4/A2C/6b0f22f75566">
+					<position>
+						<Point x="2138" y="10287"/>
+					</position>
+					<size>
+						<Size width="169" height="296"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4ae8/22A4/A2C/6b0f240ffd0">
+					<position>
+						<Point x="2604" y="10583"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4aee/22A4/A2C/6b0f24176b45">
+					<position>
+						<Point x="2096" y="11811"/>
+					</position>
+					<size>
+						<Size width="170" height="296"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4af4/22A4/A2C/6b0f241e76a4">
+					<position>
+						<Point x="1905" y="12234"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4afa/22A4/A2C/6b0f24215b5b">
+					<position>
+						<Point x="6138" y="9948"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b00/22A4/A2C/6b0f242b23b3">
+					<position>
+						<Point x="2709" y="8573"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b0b/22A4/A2C/6b0f243067c6">
+					<position>
+						<Point x="3598" y="10139"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b12/22A4/A2C/6b0f24335403">
+					<position>
+						<Point x="2921" y="11875"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4ad0/22A4/A2C/6b0f22f75566" dstEquation="!ed/4b0b/22A4/A2C/6b0f243067c6">
+					<positions>
+						<Point x="2307" y="10435"/>
+						<Point x="2942" y="10435"/>
+						<Point x="2942" y="10351"/>
+						<Point x="3598" y="10351"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4ae8/22A4/A2C/6b0f240ffd0" dstEquation="!ed/4b0b/22A4/A2C/6b0f243067c6">
+					<positions>
+						<Point x="2858" y="10837"/>
+						<Point x="3217" y="10837"/>
+						<Point x="3217" y="10583"/>
+						<Point x="3598" y="10583"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4ac4/22A4/A2C/6b0f22ea1b6f" dstEquation="!ed/4b00/22A4/A2C/6b0f242b23b3">
+					<positions>
+						<Point x="2053" y="8594"/>
+						<Point x="2371" y="8594"/>
+						<Point x="2371" y="8784"/>
+						<Point x="2709" y="8784"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4aca/22A4/A2C/6b0f22ef2063" dstEquation="!ed/4b00/22A4/A2C/6b0f242b23b3">
+					<positions>
+						<Point x="1990" y="9208"/>
+						<Point x="2350" y="9208"/>
+						<Point x="2350" y="9017"/>
+						<Point x="2709" y="9017"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4aee/22A4/A2C/6b0f24176b45" dstEquation="!ed/4b12/22A4/A2C/6b0f24335403">
+					<positions>
+						<Point x="2265" y="11959"/>
+						<Point x="2582" y="11959"/>
+						<Point x="2582" y="12086"/>
+						<Point x="2921" y="12086"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4af4/22A4/A2C/6b0f241e76a4" dstEquation="!ed/4b12/22A4/A2C/6b0f24335403">
+					<positions>
+						<Point x="2159" y="12488"/>
+						<Point x="2540" y="12488"/>
+						<Point x="2540" y="12319"/>
+						<Point x="2921" y="12319"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b00/22A4/A2C/6b0f242b23b3" dstEquation="!ed/4afa/22A4/A2C/6b0f24215b5b">
+					<positions>
+						<Point x="3725" y="8911"/>
+						<Point x="4932" y="8911"/>
+						<Point x="4932" y="10118"/>
+						<Point x="6138" y="10118"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b0b/22A4/A2C/6b0f243067c6" dstEquation="!ed/4afa/22A4/A2C/6b0f24215b5b">
+					<positions>
+						<Point x="4614" y="10478"/>
+						<Point x="5376" y="10478"/>
+						<Point x="5376" y="10287"/>
+						<Point x="6138" y="10287"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="3" srcEquation="!ed/4b12/22A4/A2C/6b0f24335403" dstEquation="!ed/4afa/22A4/A2C/6b0f24215b5b">
+					<positions>
+						<Point x="3937" y="12213"/>
+						<Point x="5884" y="12213"/>
+						<Point x="5884" y="10435"/>
+						<Point x="6138" y="10435"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4afa/22A4/A2C/6b0f24215b5b" dstEquation="!ed/4abd/22A4/A2C/6b0f22d871bf">
+					<positions>
+						<Point x="7154" y="10287"/>
+						<Point x="7874" y="10287"/>
+						<Point x="7874" y="10287"/>
+						<Point x="8615" y="10287"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b14/22A4/A2C/6b0f24a044bc">
+					<position>
+						<Point x="16447" y="10774"/>
+					</position>
+					<size>
+						<Size width="1016" height="995"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b1f/22A4/A2C/6b0f24a262f8">
+					<position>
+						<Point x="21082" y="10943"/>
+					</position>
+					<size>
+						<Size width="1016" height="995"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b21/22A4/A2C/6b0f24af5b3c">
+					<position>
+						<Point x="14478" y="9059"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b27/22A4/A2C/6b0f24ca3d10">
+					<position>
+						<Point x="12531" y="8911"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4b2d/22A4/A2C/6b0f24cf6c9e">
+					<position>
+						<Point x="13123" y="9970"/>
+					</position>
+					<size>
+						<Size width="170" height="297"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b27/22A4/A2C/6b0f24ca3d10" dstEquation="!ed/4b21/22A4/A2C/6b0f24af5b3c">
+					<positions>
+						<Point x="12785" y="9165"/>
+						<Point x="13631" y="9165"/>
+						<Point x="13631" y="9271"/>
+						<Point x="14478" y="9271"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b2d/22A4/A2C/6b0f24cf6c9e" dstEquation="!ed/4b21/22A4/A2C/6b0f24af5b3c">
+					<positions>
+						<Point x="13293" y="10118"/>
+						<Point x="13885" y="10118"/>
+						<Point x="13885" y="9504"/>
+						<Point x="14478" y="9504"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b21/22A4/A2C/6b0f24af5b3c" dstEquation="!ed/4b14/22A4/A2C/6b0f24a044bc">
+					<positions>
+						<Point x="15494" y="9398"/>
+						<Point x="16955" y="9398"/>
+						<Point x="16955" y="10774"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b39/22A4/A2C/6b0f24e74843">
+					<position>
+						<Point x="13822" y="10880"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b39/22A4/A2C/6b0f24e74843" dstEquation="!ed/4b14/22A4/A2C/6b0f24a044bc">
+					<positions>
+						<Point x="14076" y="11134"/>
+						<Point x="15261" y="11134"/>
+						<Point x="15261" y="11134"/>
+						<Point x="16447" y="11134"/>
+					</positions>
+				</Edge>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4b49/22A4/A2C/6b0f24f813d7">
+					<position>
+						<Point x="14012" y="12107"/>
+					</position>
+					<size>
+						<Size width="170" height="297"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="3" srcEquation="!ed/4b49/22A4/A2C/6b0f24f813d7" dstEquation="!ed/4b14/22A4/A2C/6b0f24a044bc">
+					<positions>
+						<Point x="14182" y="12256"/>
+						<Point x="15304" y="12256"/>
+						<Point x="15304" y="11430"/>
+						<Point x="16447" y="11430"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b14/22A4/A2C/6b0f24a044bc" dstEquation="!ed/4b1f/22A4/A2C/6b0f24a262f8">
+					<positions>
+						<Point x="17463" y="11282"/>
+						<Point x="18479" y="11282"/>
+						<Point x="18479" y="11282"/>
+						<Point x="21082" y="11282"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b52/22A4/A2C/6b0f252547a5">
+					<position>
+						<Point x="19473" y="8467"/>
+					</position>
+					<size>
+						<Size width="1016" height="656"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b5f/22A4/A2C/6b0f252c10ef">
+					<position>
+						<Point x="17822" y="8255"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b5f/22A4/A2C/6b0f252c10ef" dstEquation="!ed/4b52/22A4/A2C/6b0f252547a5">
+					<positions>
+						<Point x="18076" y="8509"/>
+						<Point x="18775" y="8509"/>
+						<Point x="18775" y="8678"/>
+						<Point x="19473" y="8678"/>
+					</positions>
+				</Edge>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4b63/22A4/A2C/6b0f253a7bb6">
+					<position>
+						<Point x="19008" y="9102"/>
+					</position>
+					<size>
+						<Size width="169" height="296"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b63/22A4/A2C/6b0f253a7bb6" dstEquation="!ed/4b52/22A4/A2C/6b0f252547a5">
+					<positions>
+						<Point x="19177" y="9250"/>
+						<Point x="19325" y="9250"/>
+						<Point x="19325" y="8911"/>
+						<Point x="19473" y="8911"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b52/22A4/A2C/6b0f252547a5" dstEquation="!ed/4b1f/22A4/A2C/6b0f24a262f8">
+					<positions>
+						<Point x="20489" y="8805"/>
+						<Point x="21590" y="8805"/>
+						<Point x="21590" y="10943"/>
+					</positions>
+				</Edge>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4b77/22A4/A2C/6b0f25533fd2">
+					<position>
+						<Point x="19389" y="11875"/>
+					</position>
+					<size>
+						<Size width="169" height="297"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="3" srcEquation="!ed/4b77/22A4/A2C/6b0f25533fd2" dstEquation="!ed/4b1f/22A4/A2C/6b0f24a262f8">
+					<positions>
+						<Point x="19558" y="12023"/>
+						<Point x="20320" y="12023"/>
+						<Point x="20320" y="11599"/>
+						<Point x="21082" y="11599"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b79/22A4/A2C/6b0f25707933">
+					<position>
+						<Point x="23982" y="11980"/>
+					</position>
+					<size>
+						<Size width="339" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b1f/22A4/A2C/6b0f24a262f8" dstEquation="!ed/4b79/22A4/A2C/6b0f25707933">
+					<positions>
+						<Point x="22098" y="11451"/>
+						<Point x="23051" y="11451"/>
+						<Point x="23051" y="12234"/>
+						<Point x="24024" y="12234"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b7e/22A4/A2C/6b0f257f56d6">
+					<position>
+						<Point x="26310" y="8403"/>
+					</position>
+					<size>
+						<Size width="1016" height="995"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b84/22A4/A2C/6b0f25832bfe">
+					<position>
+						<Point x="23262" y="7303"/>
+					</position>
+					<size>
+						<Size width="1016" height="657"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4b91/22A4/A2C/6b0f258d6b2a">
+					<position>
+						<Point x="21315" y="7176"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b91/22A4/A2C/6b0f258d6b2a" dstEquation="!ed/4b84/22A4/A2C/6b0f25832bfe">
+					<positions>
+						<Point x="21569" y="7430"/>
+						<Point x="22416" y="7430"/>
+						<Point x="22416" y="7514"/>
+						<Point x="23262" y="7514"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4b1f/22A4/A2C/6b0f24a262f8" dstEquation="!ed/4b84/22A4/A2C/6b0f25832bfe">
+					<positions>
+						<Point x="22098" y="11451"/>
+						<Point x="22373" y="11451"/>
+						<Point x="22373" y="7747"/>
+						<Point x="23262" y="7747"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b84/22A4/A2C/6b0f25832bfe" dstEquation="!ed/4b7e/22A4/A2C/6b0f257f56d6">
+					<positions>
+						<Point x="24278" y="7641"/>
+						<Point x="26818" y="7641"/>
+						<Point x="26818" y="8403"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b95/22A4/A2C/6b0f25a85392">
+					<position>
+						<Point x="28236" y="8657"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b7e/22A4/A2C/6b0f257f56d6" dstEquation="!ed/4b95/22A4/A2C/6b0f25a85392">
+					<positions>
+						<Point x="27326" y="8911"/>
+						<Point x="27771" y="8911"/>
+						<Point x="27771" y="8911"/>
+						<Point x="28236" y="8911"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4b9c/22A4/A2C/6b0f265cf53">
+					<position>
+						<Point x="23686" y="8234"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<EquationGE presentable="!ed/4ba2/22A4/A2C/6b0f266e6e2c">
+					<position>
+						<Point x="24617" y="8530"/>
+					</position>
+					<size>
+						<Size width="1016" height="657"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4b9c/22A4/A2C/6b0f265cf53" dstEquation="!ed/4ba2/22A4/A2C/6b0f266e6e2c">
+					<positions>
+						<Point x="23940" y="8488"/>
+						<Point x="24278" y="8488"/>
+						<Point x="24278" y="8742"/>
+						<Point x="24617" y="8742"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4ba2/22A4/A2C/6b0f266e6e2c" dstEquation="!ed/4b7e/22A4/A2C/6b0f257f56d6">
+					<positions>
+						<Point x="25633" y="8869"/>
+						<Point x="25972" y="8869"/>
+						<Point x="25972" y="8742"/>
+						<Point x="26310" y="8742"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4ba8/22A4/A2C/6b0f26a6770a">
+					<position>
+						<Point x="23368" y="9081"/>
+					</position>
+					<size>
+						<Size width="1016" height="657"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4ba8/22A4/A2C/6b0f26a6770a" dstEquation="!ed/4ba2/22A4/A2C/6b0f266e6e2c">
+					<positions>
+						<Point x="24384" y="9419"/>
+						<Point x="24490" y="9419"/>
+						<Point x="24490" y="8975"/>
+						<Point x="24617" y="8975"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4bae/22A4/A2C/6b0f26b020a5">
+					<position>
+						<Point x="22775" y="8996"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4bae/22A4/A2C/6b0f26b020a5" dstEquation="!ed/4ba8/22A4/A2C/6b0f26a6770a">
+					<positions>
+						<Point x="23029" y="9250"/>
+						<Point x="23199" y="9250"/>
+						<Point x="23199" y="9292"/>
+						<Point x="23368" y="9292"/>
+					</positions>
+				</Edge>
+				<EquationGE kind="OBJ_LIT" presentable="!ed/4bb4/22A4/A2C/6b0f26c735fe">
+					<position>
+						<Point x="22987" y="9864"/>
+					</position>
+					<size>
+						<Size width="169" height="296"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="2" srcEquation="!ed/4bb4/22A4/A2C/6b0f26c735fe" dstEquation="!ed/4ba8/22A4/A2C/6b0f26a6770a">
+					<positions>
+						<Point x="23156" y="10012"/>
+						<Point x="23262" y="10012"/>
+						<Point x="23262" y="9525"/>
+						<Point x="23368" y="9525"/>
+					</positions>
+				</Edge>
+				<EquationGE presentable="!ed/4bc0/22A4/A2C/6b0f26d15246">
+					<position>
+						<Point x="25040" y="10605"/>
+					</position>
+					<size>
+						<Size width="254" height="508"/>
+					</size>
+				</EquationGE>
+				<Edge leftVarIndex="1" rightExprIndex="3" srcEquation="!ed/4bc0/22A4/A2C/6b0f26d15246" dstEquation="!ed/4b7e/22A4/A2C/6b0f257f56d6">
+					<positions>
+						<Point x="25294" y="10859"/>
+						<Point x="25802" y="10859"/>
+						<Point x="25802" y="9059"/>
+						<Point x="26310" y="9059"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a7e/22A4/A2C/6b0f2212f5" dstEquation="!ed/4a74/22A4/A2C/6b0f220f29f9">
+					<positions>
+						<Point x="15558" y="1482"/>
+						<Point x="15854" y="1482"/>
+						<Point x="15854" y="1482"/>
+						<Point x="16150" y="1482"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a9e/22A4/A2C/6b0f2288c3a" dstEquation="!ed/4aa8/22A4/A2C/6b0f228be48">
+					<positions>
+						<Point x="15685" y="3598"/>
+						<Point x="16066" y="3598"/>
+						<Point x="16066" y="3598"/>
+						<Point x="16447" y="3598"/>
+					</positions>
+				</Edge>
+				<Edge leftVarIndex="1" rightExprIndex="1" srcEquation="!ed/4a74/22A4/A2C/6b0f220f29f9" dstEquation="!ed/4a69/22A4/A2C/6b0f220a7886">
+					<positions>
+						<Point x="17166" y="1482"/>
+						<Point x="17590" y="1482"/>
+						<Point x="17590" y="1482"/>
+						<Point x="18013" y="1482"/>
+					</positions>
+				</Edge>
+			</presentationElements>
+		</NetDiagram>
+	</diagrams>
+</Operator>
+#end
+
+PitchController(
+      #pragma ed    <Variable oid="!ed/49be/57D0/3B14/6b09dd8041a9"/>
+#end
+
+ref : float64; 
+      #pragma ed    <Variable oid="!ed/49bf/57D0/3B14/6b09dd895bbd"/>
+#end
+
+meas : float64)
+returns (
+      #pragma ed    <Variable oid="!ed/49c0/57D0/3B14/6b09dd906227"/>
+#end
+
+cmd : float64)
+var
+      #pragma ed    <Variable oid="!ed/4a7b/57D0/3B14/6b09e13f5807"/>
+#end
+
+e : float64;
+      #pragma ed    <Variable oid="!ed/4a84/57D0/3B14/6b09e159709b"/>
+#end
+
+m_prev : float64;
+      #pragma ed    <Variable oid="!ed/4a8d/57D0/3B14/6b09e1aa284b"/>
+#end
+
+d_raw : float64;
+      #pragma ed    <Variable oid="!ed/4a96/57D0/3B14/6b09e1bd5fa8"/>
+#end
+
+d_prev : float64;
+      #pragma ed    <Variable oid="!ed/4a9f/57D0/3B14/6b09e2dd3fac"/>
+#end
+
+d_f : float64;
+      #pragma ed    <Variable oid="!ed/4aa8/57D0/3B14/6b09e362d9b"/>
+#end
+
+i_prev : float64;
+      #pragma ed    <Variable oid="!ed/4ab1/57D0/3B14/6b09e37d16fe"/>
+#end
+
+u_raw : float64;
+      #pragma ed    <Variable oid="!ed/4ae9/57D0/3B14/6b09e5f376b1"/>
+#end
+
+i : float64;
+      #pragma ed    <Variable oid="!ed/4ac4/57D0/3B14/6b09e46a43bf"/>
+#end
+
+_L1 : float64;
+      #pragma ed    <Variable oid="!ed/4aca/57D0/3B14/6b09e46c770b"/>
+#end
+
+_L2 : float64;
+      #pragma ed    <Variable oid="!ed/4ad7/57D0/3B14/6b09e4b81131"/>
+#end
+
+_L4 : float64;
+      #pragma ed    <Variable oid="!ed/4ae3/57D0/3B14/6b09e50e36a0"/>
+#end
+
+_L6 : float64;
+      #pragma ed    <Variable oid="!ed/4afa/57D0/3B14/6b0a15452e44"/>
+#end
+
+_L9 : float64;
+      #pragma ed    <Variable oid="!ed/4b00/57D0/3B14/6b0a15521f35"/>
+#end
+
+_L10 : float64;
+      #pragma ed    <Variable oid="!ed/4b0d/57D0/3B14/6b0a168e6a7"/>
+#end
+
+_L12 : float64;
+      #pragma ed    <Variable oid="!ed/4b13/57D0/3B14/6b0a16925288"/>
+#end
+
+_L13 : float64;
+      #pragma ed    <Variable oid="!ed/4b1e/57D0/3B14/6b0a1e6b41d8"/>
+#end
+
+_L14 : float64;
+      #pragma ed    <Variable oid="!ed/4b24/57D0/3B14/6b0a1e7b77ce"/>
+#end
+
+_L15 : float64;
+      #pragma ed    <Variable oid="!ed/4b2a/57D0/3B14/6b0a1e8b3950"/>
+#end
+
+_L16 : float64;
+      #pragma ed    <Variable oid="!ed/4b30/57D0/3B14/6b0a1e923dc0"/>
+#end
+
+_L17 : float64;
+      #pragma ed    <Variable oid="!ed/4a2a/22A4/A2C/6b0f20b12615"/>
+#end
+
+_L18 : float64;
+      #pragma ed    <Variable oid="!ed/4a38/22A4/A2C/6b0f20ec73cc"/>
+#end
+
+_L20 : float64;
+      #pragma ed    <Variable oid="!ed/4a3e/22A4/A2C/6b0f21411640"/>
+#end
+
+_L21 : float64;
+      #pragma ed    <Variable oid="!ed/4a4a/22A4/A2C/6b0f21513fd7"/>
+#end
+
+_L22 : float64;
+      #pragma ed    <Variable oid="!ed/4a4c/22A4/A2C/6b0f215714a1"/>
+#end
+
+_L23 : float64;
+      #pragma ed    <Variable oid="!ed/4a52/22A4/A2C/6b0f215e5c26"/>
+#end
+
+_L24 : float64;
+      #pragma ed    <Variable oid="!ed/4a58/22A4/A2C/6b0f21724357"/>
+#end
+
+_L25 : float64;
+      #pragma ed    <Variable oid="!ed/4a5e/22A4/A2C/6b0f21d8879"/>
+#end
+
+_L26 : float64;
+      #pragma ed    <Variable oid="!ed/4a64/22A4/A2C/6b0f22081110"/>
+#end
+
+_L27 : float64;
+      #pragma ed    <Variable oid="!ed/4a75/22A4/A2C/6b0f220f2b50"/>
+#end
+
+_L29 : float64;
+      #pragma ed    <Variable oid="!ed/4a7f/22A4/A2C/6b0f22127915"/>
+#end
+
+_L31 : float64;
+      #pragma ed    <Variable oid="!ed/4a94/22A4/A2C/6b0f227b72e"/>
+#end
+
+_L32 : float64;
+      #pragma ed    <Variable oid="!ed/4a9f/22A4/A2C/6b0f22883dae"/>
+#end
+
+_L33 : float64;
+      #pragma ed    <Variable oid="!ed/4aa9/22A4/A2C/6b0f228b5304"/>
+#end
+
+_L35 : float64;
+      #pragma ed    <Variable oid="!ed/4ab2/22A4/A2C/6b0f22c464f4"/>
+#end
+
+_L37 : float64;
+      #pragma ed    <Variable oid="!ed/4ab8/22A4/A2C/6b0f22cc4a4"/>
+#end
+
+_L38 : float64;
+      #pragma ed    <Variable oid="!ed/4ac5/22A4/A2C/6b0f22ea66fe"/>
+#end
+
+_L40 : float64;
+      #pragma ed    <Variable oid="!ed/4acb/22A4/A2C/6b0f22efa13"/>
+#end
+
+_L41 : float64;
+      #pragma ed    <Variable oid="!ed/4ad1/22A4/A2C/6b0f22f7759b"/>
+#end
+
+_L42 : float64;
+      #pragma ed    <Variable oid="!ed/4ae9/22A4/A2C/6b0f240f6e73"/>
+#end
+
+_L44 : float64;
+      #pragma ed    <Variable oid="!ed/4aef/22A4/A2C/6b0f24173684"/>
+#end
+
+_L45 : float64;
+      #pragma ed    <Variable oid="!ed/4af5/22A4/A2C/6b0f241e2115"/>
+#end
+
+_L46 : float64;
+      #pragma ed    <Variable oid="!ed/4afb/22A4/A2C/6b0f2421459a"/>
+#end
+
+_L47 : float64;
+      #pragma ed    <Variable oid="!ed/4b01/22A4/A2C/6b0f242b738"/>
+#end
+
+_L48 : float64;
+      #pragma ed    <Variable oid="!ed/4b0c/22A4/A2C/6b0f24307370"/>
+#end
+
+_L49 : float64;
+      #pragma ed    <Variable oid="!ed/4b13/22A4/A2C/6b0f2433451c"/>
+#end
+
+_L50 : float64;
+      #pragma ed    <Variable oid="!ed/4b15/22A4/A2C/6b0f24a07526"/>
+#end
+
+_L51 : float64;
+      #pragma ed    <Variable oid="!ed/4b20/22A4/A2C/6b0f24a27f22"/>
+#end
+
+_L52 : float64;
+      #pragma ed    <Variable oid="!ed/4b22/22A4/A2C/6b0f24af19ed"/>
+#end
+
+_L53 : bool;
+      #pragma ed    <Variable oid="!ed/4b28/22A4/A2C/6b0f24ca40ae"/>
+#end
+
+_L54 : float64;
+      #pragma ed    <Variable oid="!ed/4b2e/22A4/A2C/6b0f24cf63ab"/>
+#end
+
+_L55 : float64;
+      #pragma ed    <Variable oid="!ed/4b3a/22A4/A2C/6b0f24e7397b"/>
+#end
+
+_L56 : float64;
+      #pragma ed    <Variable oid="!ed/4b4a/22A4/A2C/6b0f24f8577e"/>
+#end
+
+_L57 : float64;
+      #pragma ed    <Variable oid="!ed/4b53/22A4/A2C/6b0f25254529"/>
+#end
+
+_L59 : bool;
+      #pragma ed    <Variable oid="!ed/4b60/22A4/A2C/6b0f252c734a"/>
+#end
+
+_L60 : float64;
+      #pragma ed    <Variable oid="!ed/4b64/22A4/A2C/6b0f253a98a"/>
+#end
+
+_L62 : float64;
+      #pragma ed    <Variable oid="!ed/4b78/22A4/A2C/6b0f25533f5f"/>
+#end
+
+_L63 : float64;
+      #pragma ed    <Variable oid="!ed/4b7f/22A4/A2C/6b0f257f5578"/>
+#end
+
+_L64 : float64;
+      #pragma ed    <Variable oid="!ed/4b85/22A4/A2C/6b0f2583362e"/>
+#end
+
+_L65 : bool;
+      #pragma ed    <Variable oid="!ed/4b92/22A4/A2C/6b0f258d4780"/>
+#end
+
+_L66 : float64;
+      #pragma ed    <Variable oid="!ed/4b9d/22A4/A2C/6b0f265c1157"/>
+#end
+
+_L69 : float64;
+      #pragma ed    <Variable oid="!ed/4ba3/22A4/A2C/6b0f266e765b"/>
+#end
+
+_L70 : float64;
+      #pragma ed    <Variable oid="!ed/4ba9/22A4/A2C/6b0f26a622f5"/>
+#end
+
+_L71 : float64;
+      #pragma ed    <Variable oid="!ed/4baf/22A4/A2C/6b0f26b07f47"/>
+#end
+
+_L72 : float64;
+      #pragma ed    <Variable oid="!ed/4bb5/22A4/A2C/6b0f26c77661"/>
+#end
+
+_L73 : float64;
+      #pragma ed    <Variable oid="!ed/4bc1/22A4/A2C/6b0f26d137d4"/>
+#end
+
+_L74 : float64;
+let
+   #pragma ed    <Equation oid="!ed/4ac3/57D0/3B14/6b09e46abf1"/>
+#end
+
+   _L1 = ref;
+   #pragma ed    <Equation oid="!ed/4ac9/57D0/3B14/6b09e46c2fc8"/>
+#end
+
+   _L2 = meas;
+   #pragma ed    <Equation oid="!ed/4acf/57D0/3B14/6b09e47e2442"/>
+#end
+
+   e = _L4;
+   #pragma ed    <Equation oid="!ed/4ad6/57D0/3B14/6b09e4b83dc2"/>
+#end
+
+   _L4 = _L1 #1  - _L2;
+   #pragma ed    <Equation oid="!ed/4adc/57D0/3B14/6b09e509cb5"/>
+#end
+
+   m_prev = _L18;
+   #pragma ed    <Equation oid="!ed/4ae2/57D0/3B14/6b09e50e3e87"/>
+#end
+
+   _L6 = meas;
+   #pragma ed    <Equation oid="!ed/4af9/57D0/3B14/6b0a15454723"/>
+#end
+
+   _L9 =  #1 pre _L10;
+   #pragma ed    <Equation oid="!ed/4aff/57D0/3B14/6b0a1552747a"/>
+#end
+
+   _L10 = meas;
+   #pragma ed    <Equation oid="!ed/4b05/57D0/3B14/6b0a166e37d3"/>
+#end
+
+   d_raw = _L17;
+   #pragma ed    <Equation oid="!ed/4b0c/57D0/3B14/6b0a168e6687"/>
+#end
+
+   _L12 = meas;
+   #pragma ed    <Equation oid="!ed/4b12/57D0/3B14/6b0a16922475"/>
+#end
+
+   _L13 = m_prev;
+   #pragma ed    <Equation oid="!ed/4b1d/57D0/3B14/6b0a1e6b68fe"/>
+#end
+
+   _L14 = _L12 #2  - _L13;
+   #pragma ed    <Equation oid="!ed/4b23/57D0/3B14/6b0a1e7b2b24"/>
+#end
+
+   _L15 =  #1  - _L14;
+   #pragma ed    <Equation oid="!ed/4b29/57D0/3B14/6b0a1e8b35"/>
+#end
+
+   _L16 = DT;
+   #pragma ed    <Equation oid="!ed/4b2f/57D0/3B14/6b0a1e9218ac"/>
+#end
+
+   _L17 = _L15 #1  / _L16;
+   #pragma ed    <Equation oid="!ed/4a29/22A4/A2C/6b0f20b1465f"/>
+#end
+
+   _L18 = (_L6) #2  -> (_L9);
+   #pragma ed    <Equation oid="!ed/4a30/22A4/A2C/6b0f20e224d9"/>
+#end
+
+   d_f = _L26;
+   #pragma ed    <Equation oid="!ed/4a37/22A4/A2C/6b0f20ec6c3d"/>
+#end
+
+   _L20 = d_prev;
+   #pragma ed    <Equation oid="!ed/4a3d/22A4/A2C/6b0f21414"/>
+#end
+
+   _L21 = Alpha;
+   #pragma ed    <Equation oid="!ed/4a49/22A4/A2C/6b0f21517acd"/>
+#end
+
+   _L22 = d_prev;
+   #pragma ed    <Equation oid="!ed/4a4b/22A4/A2C/6b0f21573dc1"/>
+#end
+
+   _L23 = d_raw;
+   #pragma ed    <Equation oid="!ed/4a51/22A4/A2C/6b0f215e7ddb"/>
+#end
+
+   _L24 = _L23 #3  - _L22;
+   #pragma ed    <Equation oid="!ed/4a57/22A4/A2C/6b0f217238c"/>
+#end
+
+   _L25 = _L24 #1  * _L21;
+   #pragma ed    <Equation oid="!ed/4a5d/22A4/A2C/6b0f21d824b5"/>
+#end
+
+   _L26 = _L25 #1  + _L20;
+   #pragma ed    <Equation oid="!ed/4a63/22A4/A2C/6b0f22087f30"/>
+#end
+
+   _L27 = d_f;
+   #pragma ed    <Equation oid="!ed/4a69/22A4/A2C/6b0f220a7886"/>
+#end
+
+   d_prev = _L29;
+   #pragma ed    <Equation oid="!ed/4a74/22A4/A2C/6b0f220f29f9"/>
+#end
+
+   _L29 = (_L32) #3  -> (_L31);
+   #pragma ed    <Equation oid="!ed/4a7e/22A4/A2C/6b0f2212f5"/>
+#end
+
+   _L31 =  #2 pre _L27;
+   #pragma ed    <Equation oid="!ed/4a93/22A4/A2C/6b0f227b640a"/>
+#end
+
+   _L32 = d_f0;
+   #pragma ed    <Equation oid="!ed/4a9e/22A4/A2C/6b0f2288c3a"/>
+#end
+
+   _L33 =  #3 pre _L38;
+   #pragma ed    <Equation oid="!ed/4aa8/22A4/A2C/6b0f228be48"/>
+#end
+
+   _L35 = (_L37) #5  -> (_L33);
+   #pragma ed    <Equation oid="!ed/4aaa/22A4/A2C/6b0f229a2ec9"/>
+#end
+
+   i_prev = _L35;
+   #pragma ed    <Equation oid="!ed/4ab1/22A4/A2C/6b0f22c43ceb"/>
+#end
+
+   _L37 = i0;
+   #pragma ed    <Equation oid="!ed/4ab7/22A4/A2C/6b0f22cc69e"/>
+#end
+
+   _L38 = i;
+   #pragma ed    <Equation oid="!ed/4abd/22A4/A2C/6b0f22d871bf"/>
+#end
+
+   u_raw = _L47;
+   #pragma ed    <Equation oid="!ed/4ac4/22A4/A2C/6b0f22ea1b6f"/>
+#end
+
+   _L40 = Kp;
+   #pragma ed    <Equation oid="!ed/4aca/22A4/A2C/6b0f22ef2063"/>
+#end
+
+   _L41 = e;
+   #pragma ed    <Equation oid="!ed/4ad0/22A4/A2C/6b0f22f75566"/>
+#end
+
+   _L42 = Ki;
+   #pragma ed    <Equation oid="!ed/4ae8/22A4/A2C/6b0f240ffd0"/>
+#end
+
+   _L44 = i_prev;
+   #pragma ed    <Equation oid="!ed/4aee/22A4/A2C/6b0f24176b45"/>
+#end
+
+   _L45 = Kd;
+   #pragma ed    <Equation oid="!ed/4af4/22A4/A2C/6b0f241e76a4"/>
+#end
+
+   _L46 = d_f;
+   #pragma ed    <Equation oid="!ed/4afa/22A4/A2C/6b0f24215b5b"/>
+#end
+
+   _L47 = _L48 #2  + _L49 + _L50;
+   #pragma ed    <Equation oid="!ed/4b00/22A4/A2C/6b0f242b23b3"/>
+#end
+
+   _L48 = _L40 #2  * _L41;
+   #pragma ed    <Equation oid="!ed/4b0b/22A4/A2C/6b0f243067c6"/>
+#end
+
+   _L49 = _L42 #3  * _L44;
+   #pragma ed    <Equation oid="!ed/4b12/22A4/A2C/6b0f24335403"/>
+#end
+
+   _L50 = _L45 #4  * _L46;
+   #pragma ed    <Equation oid="!ed/4b14/22A4/A2C/6b0f24a044bc"/>
+#end
+
+   _L51 =  #1 if _L53 then (_L56) else (_L57);
+   #pragma ed    <Equation oid="!ed/4b1f/22A4/A2C/6b0f24a262f8"/>
+#end
+
+   _L52 =  #2 if _L59 then (_L51) else (_L63);
+   #pragma ed    <Equation oid="!ed/4b21/22A4/A2C/6b0f24af5b3c"/>
+#end
+
+   _L53 = _L54 #1  < _L55;
+   #pragma ed    <Equation oid="!ed/4b27/22A4/A2C/6b0f24ca3d10"/>
+#end
+
+   _L54 = u_raw;
+   #pragma ed    <Equation oid="!ed/4b2d/22A4/A2C/6b0f24cf6c9e"/>
+#end
+
+   _L55 = U_max;
+   #pragma ed    <Equation oid="!ed/4b39/22A4/A2C/6b0f24e74843"/>
+#end
+
+   _L56 = u_raw;
+   #pragma ed    <Equation oid="!ed/4b49/22A4/A2C/6b0f24f813d7"/>
+#end
+
+   _L57 = U_max;
+   #pragma ed    <Equation oid="!ed/4b52/22A4/A2C/6b0f252547a5"/>
+#end
+
+   _L59 = _L60 #1  > _L62;
+   #pragma ed    <Equation oid="!ed/4b5f/22A4/A2C/6b0f252c10ef"/>
+#end
+
+   _L60 = u_raw;
+   #pragma ed    <Equation oid="!ed/4b63/22A4/A2C/6b0f253a7bb6"/>
+#end
+
+   _L62 = U_min;
+   #pragma ed    <Equation oid="!ed/4b77/22A4/A2C/6b0f25533fd2"/>
+#end
+
+   _L63 = U_min;
+   #pragma ed    <Equation oid="!ed/4b79/22A4/A2C/6b0f25707933"/>
+#end
+
+   cmd = _L52;
+   #pragma ed    <Equation oid="!ed/4b7e/22A4/A2C/6b0f257f56d6"/>
+#end
+
+   _L64 =  #4 if _L65 then (_L70) else (_L74);
+   #pragma ed    <Equation oid="!ed/4b84/22A4/A2C/6b0f25832bfe"/>
+#end
+
+   _L65 = _L66 #1  = _L52;
+   #pragma ed    <Equation oid="!ed/4b91/22A4/A2C/6b0f258d6b2a"/>
+#end
+
+   _L66 = u_raw;
+   #pragma ed    <Equation oid="!ed/4b95/22A4/A2C/6b0f25a85392"/>
+#end
+
+   i = _L64;
+   #pragma ed    <Equation oid="!ed/4b9c/22A4/A2C/6b0f265cf53"/>
+#end
+
+   _L69 = i_prev;
+   #pragma ed    <Equation oid="!ed/4ba2/22A4/A2C/6b0f266e6e2c"/>
+#end
+
+   _L70 = _L69 #3  + _L71;
+   #pragma ed    <Equation oid="!ed/4ba8/22A4/A2C/6b0f26a6770a"/>
+#end
+
+   _L71 = _L72 #5  * _L73;
+   #pragma ed    <Equation oid="!ed/4bae/22A4/A2C/6b0f26b020a5"/>
+#end
+
+   _L72 = e;
+   #pragma ed    <Equation oid="!ed/4bb4/22A4/A2C/6b0f26c735fe"/>
+#end
+
+   _L73 = DT;
+   #pragma ed    <Equation oid="!ed/4bc0/22A4/A2C/6b0f26d15246"/>
+#end
+
+   _L74 = i_prev;
+tel
+
+   end;
+

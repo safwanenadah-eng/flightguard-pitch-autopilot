@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+  <Model commandLine="" date="">
+    <Option name="use_types" value="#off#"/>
+    <Option name="imported_root_package" value="#off#"/>
+    <Option name="root_package" value="#off#"/>
+    <Option name="xml_basename" value="kcg_xml_filter_out.scade"/>
+    <Option name="state_vector" value="#off#"/>
+    <Option name="static" value="#off#"/>
+    <Option name="separate_io_all" value="#off#"/>
+    <Option name="no_separate_io" value="#off#"/>
+    <Option name="separate_io" value="#off#"/>
+    <Option name="warn_error" value="#off#"/>
+    <Option name="short_circuit" value="#off#"/>
+    <Option name="wrap_c_ops" value="#off#"/>
+    <Option name="input_file" value="C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation/scade_model_without_unused.scade"/>
+    <Option name="probes" value="#on#"/>
+    <Option name="no_observe" value="#off#"/>
+    <Option name="observe" value="#off#"/>
+    <Option name="debug" value="#on#"/>
+    <Option name="user_config" value="./user_macros.h"/>
+    <Option name="input_threshold" value="#off#"/>
+    <Option name="header" value="#off#"/>
+    <Option name="significance_length" value="31"/>
+    <Option name="name_length" value="200"/>
+    <Option name="globals_prefix" value="#off#"/>
+    <Option name="keep_asserts" value="#off#"/>
+    <Option name="global_root_context" value="#off#"/>
+    <Option name="expall" value="#off#"/>
+    <Option name="noexp" value="#off#"/>
+    <Option name="exp" value="#off#"/>
+    <Option name="target_dir" value="C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation"/>
+    <Option name="target" value="C"/>
+    <Option name="root" value="PID_Control::PitchController"/>
+    <Option name="auth" value="#off#"/>
+    <Package scadeName="PID_Control">
+      <Constant macroDef="true" scadeName="DT" scadeType="float64" targetName="DT_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="Alpha" scadeType="float64" targetName="Alpha_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="d_f0" scadeType="float64" targetName="d_f0_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="i0" scadeType="float64" targetName="i0_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="Kp" scadeType="float64" targetName="Kp_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="Ki" scadeType="float64" targetName="Ki_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="Kd" scadeType="float64" targetName="Kd_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="U_max" scadeType="float64" targetName="U_max_PID_Control" targetType="kcg_float64"/>
+      <Constant macroDef="true" scadeName="U_min" scadeType="float64" targetName="U_min_PID_Control" targetType="kcg_float64"/>
+      <RootNode headerFile="PitchController_PID_Control.h" scadeName="PitchController" targetCycleFct="PitchController_PID_Control" targetInitFct="PitchController_reset_PID_Control" targetInitializationFct="PitchController_init_PID_Control">
+        <Input inCtx="true" scadeName="ref" scadeType="float64" targetName="ref" targetType="kcg_float64"/>
+        <Input inCtx="true" scadeName="meas" scadeType="float64" targetName="meas" targetType="kcg_float64"/>
+        <Output inCtx="true" scadeName="cmd" scadeType="float64" targetName="cmd" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="e" scadeType="float64" targetName="e" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="m_prev" scadeType="float64" targetName="m_prev" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="d_raw" scadeType="float64" targetName="d_raw" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="d_prev" scadeType="float64" targetName="d_prev" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="d_f" scadeType="float64" targetName="d_f" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="i_prev" scadeType="float64" targetName="i_prev" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="u_raw" scadeType="float64" targetName="u_raw" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="i" scadeType="float64" targetName="i" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L1" scadeType="float64" targetName="_L1" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L2" scadeType="float64" targetName="_L2" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L4" scadeType="float64" targetName="_L4" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L6" scadeType="float64" targetName="_L6" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L9" scadeType="float64" targetName="_L9" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L10" scadeType="float64" targetName="_L10" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L12" scadeType="float64" targetName="_L12" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L13" scadeType="float64" targetName="_L13" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L14" scadeType="float64" targetName="_L14" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L15" scadeType="float64" targetName="_L15" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L16" scadeType="float64" targetName="_L16" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L17" scadeType="float64" targetName="_L17" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L18" scadeType="float64" targetName="_L18" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L20" scadeType="float64" targetName="_L20" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L21" scadeType="float64" targetName="_L21" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L22" scadeType="float64" targetName="_L22" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L23" scadeType="float64" targetName="_L23" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L24" scadeType="float64" targetName="_L24" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L25" scadeType="float64" targetName="_L25" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L26" scadeType="float64" targetName="_L26" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L27" scadeType="float64" targetName="_L27" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L29" scadeType="float64" targetName="_L29" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L31" scadeType="float64" targetName="_L31" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L32" scadeType="float64" targetName="_L32" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L33" scadeType="float64" targetName="_L33" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L35" scadeType="float64" targetName="_L35" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L37" scadeType="float64" targetName="_L37" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L38" scadeType="float64" targetName="_L38" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L40" scadeType="float64" targetName="_L40" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L41" scadeType="float64" targetName="_L41" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L42" scadeType="float64" targetName="_L42" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L44" scadeType="float64" targetName="_L44" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L45" scadeType="float64" targetName="_L45" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L46" scadeType="float64" targetName="_L46" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L47" scadeType="float64" targetName="_L47" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L48" scadeType="float64" targetName="_L48" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L49" scadeType="float64" targetName="_L49" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L50" scadeType="float64" targetName="_L50" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L51" scadeType="float64" targetName="_L51" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L52" scadeType="float64" targetName="_L52" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L53" scadeType="bool" targetName="_L53" targetType="kcg_bool"/>
+        <Local inCtx="true" scadeName="_L54" scadeType="float64" targetName="_L54" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L55" scadeType="float64" targetName="_L55" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L56" scadeType="float64" targetName="_L56" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L57" scadeType="float64" targetName="_L57" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L59" scadeType="bool" targetName="_L59" targetType="kcg_bool"/>
+        <Local inCtx="true" scadeName="_L60" scadeType="float64" targetName="_L60" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L62" scadeType="float64" targetName="_L62" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L63" scadeType="float64" targetName="_L63" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L64" scadeType="float64" targetName="_L64" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L65" scadeType="bool" targetName="_L65" targetType="kcg_bool"/>
+        <Local inCtx="true" scadeName="_L66" scadeType="float64" targetName="_L66" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L69" scadeType="float64" targetName="_L69" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L70" scadeType="float64" targetName="_L70" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L71" scadeType="float64" targetName="_L71" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L72" scadeType="float64" targetName="_L72" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L73" scadeType="float64" targetName="_L73" targetType="kcg_float64"/>
+        <Local inCtx="true" scadeName="_L74" scadeType="float64" targetName="_L74" targetType="kcg_float64"/>
+        <PreOp instName="1"/>
+        <InitOp instName="2"/>
+        <InitOp instName="3"/>
+        <PreOp instName="2"/>
+        <PreOp instName="3"/>
+        <InitOp instName="5"/>
+        <Init inCtx="true" targetName="init" targetType="kcg_bool"/>
+        <Memory inCtx="true" targetName="_L10" targetType="kcg_float64"/>
+        <Memory inCtx="true" targetName="_L27" targetType="kcg_float64"/>
+        <Memory inCtx="true" targetName="_L38" targetType="kcg_float64"/>
+        <OutCtxType targetName="outC_PitchController_PID_Control"/>
+        <InCtxType targetName="inC_PitchController_PID_Control"/>
+      </RootNode>
+    </Package>
+    <PredefType scadeName="int8" targetName="kcg_int8"/>
+    <PredefType scadeName="int16" targetName="kcg_int16"/>
+    <PredefType scadeName="int32" targetName="kcg_int32"/>
+    <PredefType scadeName="int64" targetName="kcg_int64"/>
+    <PredefType scadeName="uint8" targetName="kcg_uint8"/>
+    <PredefType scadeName="uint16" targetName="kcg_uint16"/>
+    <PredefType scadeName="uint32" targetName="kcg_uint32"/>
+    <PredefType scadeName="uint64" targetName="kcg_uint64"/>
+    <PredefType scadeName="size" targetName="kcg_size"/>
+    <PredefType scadeName="float32" targetName="kcg_float32"/>
+    <PredefType scadeName="float64" targetName="kcg_float64"/>
+    <PredefType scadeName="bool" targetName="kcg_bool"/>
+    <PredefType scadeName="char" targetName="kcg_char"/>
+  </Model>

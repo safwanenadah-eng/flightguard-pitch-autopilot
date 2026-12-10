@@ -1,0 +1,3 @@
+-target_dir "C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation" -target C -name_length 200 -significance_length 31 -user_config "./user_macros.h" -probes -debug 
+-root PID_Control::PitchController
+"C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation/scade_model_without_unused.scade"

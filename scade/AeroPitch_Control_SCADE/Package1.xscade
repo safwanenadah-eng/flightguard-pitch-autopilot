@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<File xmlns="http://www.esterel-technologies.com/ns/scade/6" xmlns:ed="http://www.esterel-technologies.com/ns/scade/pragmas/editor/7" xmlns:kcg="http://www.esterel-technologies.com/ns/scade/pragmas/codegen/3">
+	<declarations>
+		<Package name="PID_Control">
+			<declarations>
+				<Constant name="DT">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="0.01"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/49d9/57D0/3B14/6b09ddf864ca"/>
+					</pragmas>
+				</Constant>
+				<Constant name="Kp">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="2.0"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/49e2/57D0/3B14/6b09de101468"/>
+					</pragmas>
+				</Constant>
+				<Constant name="Ki">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="1.5"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/49eb/57D0/3B14/6b09de21672c"/>
+					</pragmas>
+				</Constant>
+				<Constant name="Kd">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="1.0"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/49f4/57D0/3B14/6b09de2c1600"/>
+					</pragmas>
+				</Constant>
+				<Constant name="U_min">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="-25.0"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/49fd/57D0/3B14/6b09de3b6bc9"/>
+					</pragmas>
+				</Constant>
+				<Constant name="U_max">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="25.0"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/4a06/57D0/3B14/6b09de4a6799"/>
+					</pragmas>
+				</Constant>
+				<Constant name="Alpha">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="0.16666666666666666"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/4a0f/57D0/3B14/6b09de5a35d7"/>
+					</pragmas>
+				</Constant>
+				<Constant name="d_f0">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="0.0"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/4a81/22A4/A2C/6b0f22473d64"/>
+					</pragmas>
+				</Constant>
+				<Constant name="i0">
+					<type>
+						<NamedType>
+							<type>
+								<TypeRef name="float64"/>
+							</type>
+						</NamedType>
+					</type>
+					<value>
+						<ConstValue value="0.0"/>
+					</value>
+					<pragmas>
+						<ed:Constant oid="!ed/4a8a/22A4/A2C/6b0f22614e9c"/>
+					</pragmas>
+				</Constant>
+				<Operator name="PitchController" href="Operator1.xscade"/>
+			</declarations>
+			<pragmas>
+				<ed:Package oid="!ed/49b8/57D0/3B14/6b09d4961f0c" xmlns="http://www.esterel-technologies.com/ns/scade/pragmas/editor/7">
+					<diagrams>
+						<TreeDiagram landscape="false" format="A4 (210 297)" oid="!ed/49b9/57D0/3B14/6b09d4967aef" blockKind="constants"/>
+						<TreeDiagram landscape="false" format="A4 (210 297)" oid="!ed/49ba/57D0/3B14/6b09d4966da3" blockKind="types"/>
+						<TreeDiagram landscape="false" format="A4 (210 297)" oid="!ed/49bb/57D0/3B14/6b09d4964e1b" blockKind="sensors"/>
+					</diagrams>
+				</ed:Package>
+			</pragmas>
+		</Package>
+	</declarations>
+</File>
