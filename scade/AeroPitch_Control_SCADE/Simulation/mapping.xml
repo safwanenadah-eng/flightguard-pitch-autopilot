@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--$******* SCADE Suite KCG 32-bit 6.6.1 beta (build i1) ********
+** Command: kcg661.exe -config C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation/config.txt
+** Generation date: 2026-12-01T20:07:09
+*************************************************************$-->
+<mapping>
+  <config>
+    <option name="use_types" value="#off#"/>
+    <option name="imported_root_package" value="#off#"/>
+    <option name="root_package" value="#off#"/>
+    <option name="xml_basename" value="kcg_xml_filter_out.scade"/>
+    <option name="state_vector" value="#off#"/>
+    <option name="static" value="#off#"/>
+    <option name="separate_io_all" value="#off#"/>
+    <option name="no_separate_io" value="#off#"/>
+    <option name="separate_io" value="#off#"/>
+    <option name="warn_error" value="#off#"/>
+    <option name="short_circuit" value="#off#"/>
+    <option name="wrap_c_ops" value="#off#"/>
+    <option name="input_file"
+        value="C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation/scade_model_without_unused.scade"/>
+    <option name="probes" value="#on#"/>
+    <option name="no_observe" value="#off#"/>
+    <option name="observe" value="#off#"/>
+    <option name="debug" value="#on#"/>
+    <option name="user_config" value="./user_macros.h"/>
+    <option name="input_threshold" value="#off#"/>
+    <option name="header" value="#off#"/>
+    <option name="significance_length" value="31"/>
+    <option name="name_length" value="200"/>
+    <option name="globals_prefix" value="#off#"/>
+    <option name="keep_asserts" value="#off#"/>
+    <option name="global_root_context" value="#off#"/>
+    <option name="expall" value="#off#"/>
+    <option name="noexp" value="#off#"/>
+    <option name="exp" value="#off#"/>
+    <option name="target_dir"
+        value="C:/Users/hp/Desktop/flightguard-pitch-autopilot/scade/AeroPitch_Control_SCADE/Simulation"/>
+    <option name="target" value="C"/>
+    <option name="root" value="PID_Control::PitchController"/>
+    <option name="auth" value="#off#"/>
+  </config>
+  <model>
+    <predefType id="1" name="bool"/>
+    <predefType id="2" name="char"/>
+    <predefType id="3" name="int8"/>
+    <predefType id="4" name="int16"/>
+    <predefType id="5" name="int32"/>
+    <predefType id="6" name="int64"/>
+    <predefType id="7" name="uint8"/>
+    <predefType id="8" name="uint16"/>
+    <predefType id="9" name="uint32"/>
+    <predefType id="10" name="uint64"/>
+    <predefType id="11" name="float32"/>
+    <predefType id="12" name="float64"/>
+    <predefType id="13" name="size"/>
+    <package id="14" name="PID_Control">
+      <constant id="15" name="DT" imported="false" type="12"/>
+      <constant id="16" name="Alpha" imported="false" type="12"/>
+      <constant id="17" name="d_f0" imported="false" type="12"/>
+      <constant id="18" name="i0" imported="false" type="12"/>
+      <constant id="19" name="Kp" imported="false" type="12"/>
+      <constant id="20" name="Ki" imported="false" type="12"/>
+      <constant id="21" name="Kd" imported="false" type="12"/>
+      <constant id="22" name="U_max" imported="false" type="12"/>
+      <constant id="23" name="U_min" imported="false" type="12"/>
+      <operator id="24" name="PitchController" imported="false" root="true" expanded="false">
+        <input id="25" name="ref" clock="false" type="12"/>
+        <input id="26" name="meas" clock="false" type="12"/>
+        <output id="27" name="cmd" clock="false" type="12"/>
+        <local id="28" name="e" clock="false" type="12"/>
+        <local id="29" name="m_prev" clock="false" type="12"/>
+        <local id="30" name="d_raw" clock="false" type="12"/>
+        <local id="31" name="d_prev" clock="false" type="12"/>
+        <local id="32" name="d_f" clock="false" type="12"/>
+        <local id="33" name="i_prev" clock="false" type="12"/>
+        <local id="34" name="u_raw" clock="false" type="12"/>
+        <local id="35" name="i" clock="false" type="12"/>
+        <local id="36" name="_L1" clock="false" type="12"/>
+        <local id="37" name="_L2" clock="false" type="12"/>
+        <local id="38" name="_L4" clock="false" type="12"/>
+        <local id="39" name="_L6" clock="false" type="12"/>
+        <local id="40" name="_L9" clock="false" type="12"/>
+        <local id="41" name="_L10" clock="false" type="12"/>
+        <local id="42" name="_L12" clock="false" type="12"/>
+        <local id="43" name="_L13" clock="false" type="12"/>
+        <local id="44" name="_L14" clock="false" type="12"/>
+        <local id="45" name="_L15" clock="false" type="12"/>
+        <local id="46" name="_L16" clock="false" type="12"/>
+        <local id="47" name="_L17" clock="false" type="12"/>
+        <local id="48" name="_L18" clock="false" type="12"/>
+        <local id="49" name="_L20" clock="false" type="12"/>
+        <local id="50" name="_L21" clock="false" type="12"/>
+        <local id="51" name="_L22" clock="false" type="12"/>
+        <local id="52" name="_L23" clock="false" type="12"/>
+        <local id="53" name="_L24" clock="false" type="12"/>
+        <local id="54" name="_L25" clock="false" type="12"/>
+        <local id="55" name="_L26" clock="false" type="12"/>
+        <local id="56" name="_L27" clock="false" type="12"/>
+        <local id="57" name="_L29" clock="false" type="12"/>
+        <local id="58" name="_L31" clock="false" type="12"/>
+        <local id="59" name="_L32" clock="false" type="12"/>
+        <local id="60" name="_L33" clock="false" type="12"/>
+        <local id="61" name="_L35" clock="false" type="12"/>
+        <local id="62" name="_L37" clock="false" type="12"/>
+        <local id="63" name="_L38" clock="false" type="12"/>
+        <local id="64" name="_L40" clock="false" type="12"/>
+        <local id="65" name="_L41" clock="false" type="12"/>
+        <local id="66" name="_L42" clock="false" type="12"/>
+        <local id="67" name="_L44" clock="false" type="12"/>
+        <local id="68" name="_L45" clock="false" type="12"/>
+        <local id="69" name="_L46" clock="false" type="12"/>
+        <local id="70" name="_L47" clock="false" type="12"/>
+        <local id="71" name="_L48" clock="false" type="12"/>
+        <local id="72" name="_L49" clock="false" type="12"/>
+        <local id="73" name="_L50" clock="false" type="12"/>
+        <local id="74" name="_L51" clock="false" type="12"/>
+        <local id="75" name="_L52" clock="false" type="12"/>
+        <local id="76" name="_L53" clock="false" type="1"/>
+        <local id="77" name="_L54" clock="false" type="12"/>
+        <local id="78" name="_L55" clock="false" type="12"/>
+        <local id="79" name="_L56" clock="false" type="12"/>
+        <local id="80" name="_L57" clock="false" type="12"/>
+        <local id="81" name="_L59" clock="false" type="1"/>
+        <local id="82" name="_L60" clock="false" type="12"/>
+        <local id="83" name="_L62" clock="false" type="12"/>
+        <local id="84" name="_L63" clock="false" type="12"/>
+        <local id="85" name="_L64" clock="false" type="12"/>
+        <local id="86" name="_L65" clock="false" type="1"/>
+        <local id="87" name="_L66" clock="false" type="12"/>
+        <local id="88" name="_L69" clock="false" type="12"/>
+        <local id="89" name="_L70" clock="false" type="12"/>
+        <local id="90" name="_L71" clock="false" type="12"/>
+        <local id="91" name="_L72" clock="false" type="12"/>
+        <local id="92" name="_L73" clock="false" type="12"/>
+        <local id="93" name="_L74" clock="false" type="12"/>
+        <pre id="94" name="1"/>
+        <arrow id="95" name="2"/>
+        <arrow id="96" name="3"/>
+        <pre id="97" name="2"/>
+        <pre id="98" name="3"/>
+        <arrow id="99" name="5"/>
+      </operator>
+    </package>
+  </model>
+  <generated>
+    <c>
+      <file id="100" name="PitchController_PID_Control.h">
+        <function id="101" name="PitchController_init_PID_Control">
+          <parameter id="102" name="outC" type="108" pointer="true"/>
+        </function>
+        <function id="103" name="PitchController_reset_PID_Control">
+          <parameter id="104" name="outC" type="108" pointer="true"/>
+        </function>
+        <function id="105" name="PitchController_PID_Control">
+          <parameter id="106" name="inC" type="177" pointer="true"/>
+          <parameter id="107" name="outC" type="108" pointer="true"/>
+        </function>
+        <struct id="108" name="outC_PitchController_PID_Control">
+          <field id="109" name="cmd" type="213" pointer="false"/>
+          <field id="110" name="init" type="215" pointer="false"/>
+          <field id="111" name="_L10" type="213" pointer="false"/>
+          <field id="112" name="_L27" type="213" pointer="false"/>
+          <field id="113" name="_L38" type="213" pointer="false"/>
+          <field id="114" name="e" type="213" pointer="false"/>
+          <field id="115" name="m_prev" type="213" pointer="false"/>
+          <field id="116" name="d_raw" type="213" pointer="false"/>
+          <field id="117" name="d_prev" type="213" pointer="false"/>
+          <field id="118" name="d_f" type="213" pointer="false"/>
+          <field id="119" name="i_prev" type="213" pointer="false"/>
+          <field id="120" name="u_raw" type="213" pointer="false"/>
+          <field id="121" name="i" type="213" pointer="false"/>
+          <field id="122" name="_L1" type="213" pointer="false"/>
+          <field id="123" name="_L2" type="213" pointer="false"/>
+          <field id="124" name="_L4" type="213" pointer="false"/>
+          <field id="125" name="_L6" type="213" pointer="false"/>
+          <field id="126" name="_L9" type="213" pointer="false"/>
+          <field id="127" name="_L12" type="213" pointer="false"/>
+          <field id="128" name="_L13" type="213" pointer="false"/>
+          <field id="129" name="_L14" type="213" pointer="false"/>
+          <field id="130" name="_L15" type="213" pointer="false"/>
+          <field id="131" name="_L16" type="213" pointer="false"/>
+          <field id="132" name="_L17" type="213" pointer="false"/>
+          <field id="133" name="_L18" type="213" pointer="false"/>
+          <field id="134" name="_L20" type="213" pointer="false"/>
+          <field id="135" name="_L21" type="213" pointer="false"/>
+          <field id="136" name="_L22" type="213" pointer="false"/>
+          <field id="137" name="_L23" type="213" pointer="false"/>
+          <field id="138" name="_L24" type="213" pointer="false"/>
+          <field id="139" name="_L25" type="213" pointer="false"/>
+          <field id="140" name="_L26" type="213" pointer="false"/>
+          <field id="141" name="_L29" type="213" pointer="false"/>
+          <field id="142" name="_L31" type="213" pointer="false"/>
+          <field id="143" name="_L32" type="213" pointer="false"/>
+          <field id="144" name="_L33" type="213" pointer="false"/>
+          <field id="145" name="_L35" type="213" pointer="false"/>
+          <field id="146" name="_L37" type="213" pointer="false"/>
+          <field id="147" name="_L40" type="213" pointer="false"/>
+          <field id="148" name="_L41" type="213" pointer="false"/>
+          <field id="149" name="_L42" type="213" pointer="false"/>
+          <field id="150" name="_L44" type="213" pointer="false"/>
+          <field id="151" name="_L45" type="213" pointer="false"/>
+          <field id="152" name="_L46" type="213" pointer="false"/>
+          <field id="153" name="_L47" type="213" pointer="false"/>
+          <field id="154" name="_L48" type="213" pointer="false"/>
+          <field id="155" name="_L49" type="213" pointer="false"/>
+          <field id="156" name="_L50" type="213" pointer="false"/>
+          <field id="157" name="_L51" type="213" pointer="false"/>
+          <field id="158" name="_L52" type="213" pointer="false"/>
+          <field id="159" name="_L53" type="215" pointer="false"/>
+          <field id="160" name="_L54" type="213" pointer="false"/>
+          <field id="161" name="_L55" type="213" pointer="false"/>
+          <field id="162" name="_L56" type="213" pointer="false"/>
+          <field id="163" name="_L57" type="213" pointer="false"/>
+          <field id="164" name="_L59" type="215" pointer="false"/>
+          <field id="165" name="_L60" type="213" pointer="false"/>
+          <field id="166" name="_L62" type="213" pointer="false"/>
+          <field id="167" name="_L63" type="213" pointer="false"/>
+          <field id="168" name="_L64" type="213" pointer="false"/>
+          <field id="169" name="_L65" type="215" pointer="false"/>
+          <field id="170" name="_L66" type="213" pointer="false"/>
+          <field id="171" name="_L69" type="213" pointer="false"/>
+          <field id="172" name="_L70" type="213" pointer="false"/>
+          <field id="173" name="_L71" type="213" pointer="false"/>
+          <field id="174" name="_L72" type="213" pointer="false"/>
+          <field id="175" name="_L73" type="213" pointer="false"/>
+          <field id="176" name="_L74" type="213" pointer="false"/>
+        </struct>
+        <struct id="177" name="inC_PitchController_PID_Control">
+          <field id="178" name="ref" type="213" pointer="false"/>
+          <field id="179" name="meas" type="213" pointer="false"/>
+        </struct>
+      </file>
+      <file id="180" name="kcg_types.h">
+        <macro id="181" name="kcg_assign_array"/>
+        <macro id="182" name="kcg_assign_struct"/>
+        <macro id="183" name="kcg_lnot_uint8"/>
+        <macro id="184" name="kcg_lnot_uint16"/>
+        <macro id="185" name="kcg_lnot_uint32"/>
+        <macro id="186" name="kcg_lnot_uint64"/>
+        <macro id="187" name="kcg_lsl_uint8"/>
+        <macro id="188" name="kcg_lsl_uint16"/>
+        <macro id="189" name="kcg_lsl_uint32"/>
+        <macro id="190" name="kcg_lsl_uint64"/>
+        <macro id="191" name="kcg_true"/>
+        <macro id="192" name="kcg_false"/>
+        <macro id="193" name="kcg_lit_int8"/>
+        <macro id="194" name="kcg_lit_int16"/>
+        <macro id="195" name="kcg_lit_int32"/>
+        <macro id="196" name="kcg_lit_int64"/>
+        <macro id="197" name="kcg_lit_uint8"/>
+        <macro id="198" name="kcg_lit_uint16"/>
+        <macro id="199" name="kcg_lit_uint32"/>
+        <macro id="200" name="kcg_lit_uint64"/>
+        <macro id="201" name="kcg_lit_size"/>
+        <macro id="202" name="kcg_lit_float64"/>
+        <macro id="203" name="kcg_lit_float32"/>
+        <predefType id="204" name="kcg_int8"/>
+        <predefType id="205" name="kcg_int16"/>
+        <predefType id="206" name="kcg_int32"/>
+        <predefType id="207" name="kcg_int64"/>
+        <predefType id="208" name="kcg_uint8"/>
+        <predefType id="209" name="kcg_uint16"/>
+        <predefType id="210" name="kcg_uint32"/>
+        <predefType id="211" name="kcg_uint64"/>
+        <predefType id="212" name="kcg_size"/>
+        <predefType id="213" name="kcg_float64"/>
+        <predefType id="214" name="kcg_float32"/>
+        <predefType id="215" name="kcg_bool"/>
+        <predefType id="216" name="kcg_char"/>
+        <macro id="217" name="KCG_MAPW_CPY"/>
+      </file>
+      <file id="218" name="kcg_consts.h">
+        <macro id="219" name="DT_PID_Control" type="213"/>
+        <macro id="220" name="Alpha_PID_Control" type="213"/>
+        <macro id="221" name="d_f0_PID_Control" type="213"/>
+        <macro id="222" name="i0_PID_Control" type="213"/>
+        <macro id="223" name="Kp_PID_Control" type="213"/>
+        <macro id="224" name="Ki_PID_Control" type="213"/>
+        <macro id="225" name="Kd_PID_Control" type="213"/>
+        <macro id="226" name="U_max_PID_Control" type="213"/>
+        <macro id="227" name="U_min_PID_Control" type="213"/>
+      </file>
+      <file id="228" name="kcg_sensors.h"/>
+    </c>
+    <map srcId="213" dstId="202" role="wrapped-lit"/>
+    <map srcId="214" dstId="203" role="wrapped-lit"/>
+    <map srcId="212" dstId="201" role="wrapped-lit"/>
+    <map srcId="211" dstId="200" role="wrapped-lit"/>
+    <map srcId="211" dstId="186" role="wrapped-lnot"/>
+    <map srcId="211" dstId="190" role="wrapped-lsl"/>
+    <map srcId="210" dstId="199" role="wrapped-lit"/>
+    <map srcId="210" dstId="185" role="wrapped-lnot"/>
+    <map srcId="210" dstId="189" role="wrapped-lsl"/>
+    <map srcId="209" dstId="198" role="wrapped-lit"/>
+    <map srcId="209" dstId="184" role="wrapped-lnot"/>
+    <map srcId="209" dstId="188" role="wrapped-lsl"/>
+    <map srcId="208" dstId="197" role="wrapped-lit"/>
+    <map srcId="208" dstId="183" role="wrapped-lnot"/>
+    <map srcId="208" dstId="187" role="wrapped-lsl"/>
+    <map srcId="207" dstId="196" role="wrapped-lit"/>
+    <map srcId="206" dstId="195" role="wrapped-lit"/>
+    <map srcId="205" dstId="194" role="wrapped-lit"/>
+    <map srcId="204" dstId="193" role="wrapped-lit"/>
+  </generated>
+  <map modelId="24" generatedId="102" role="context-parameter"/>
+  <map modelId="24" generatedId="101" role="init-method"/>
+  <map modelId="24" generatedId="104" role="context-parameter"/>
+  <map modelId="24" generatedId="103" role="reset-method"/>
+  <map modelId="24" generatedId="106" role="input-struct-parameter"/>
+  <map modelId="26" generatedId="179"/>
+  <map modelId="25" generatedId="178"/>
+  <map modelId="24" generatedId="177" role="input-struct-type"/>
+  <map modelId="24" generatedId="107" role="context-parameter"/>
+  <map modelId="93" generatedId="176"/>
+  <map modelId="92" generatedId="175"/>
+  <map modelId="91" generatedId="174"/>
+  <map modelId="90" generatedId="173"/>
+  <map modelId="89" generatedId="172"/>
+  <map modelId="88" generatedId="171"/>
+  <map modelId="87" generatedId="170"/>
+  <map modelId="86" generatedId="169"/>
+  <map modelId="85" generatedId="168"/>
+  <map modelId="84" generatedId="167"/>
+  <map modelId="83" generatedId="166"/>
+  <map modelId="82" generatedId="165"/>
+  <map modelId="81" generatedId="164"/>
+  <map modelId="80" generatedId="163"/>
+  <map modelId="79" generatedId="162"/>
+  <map modelId="78" generatedId="161"/>
+  <map modelId="77" generatedId="160"/>
+  <map modelId="76" generatedId="159"/>
+  <map modelId="75" generatedId="158"/>
+  <map modelId="74" generatedId="157"/>
+  <map modelId="73" generatedId="156"/>
+  <map modelId="72" generatedId="155"/>
+  <map modelId="71" generatedId="154"/>
+  <map modelId="70" generatedId="153"/>
+  <map modelId="69" generatedId="152"/>
+  <map modelId="68" generatedId="151"/>
+  <map modelId="67" generatedId="150"/>
+  <map modelId="66" generatedId="149"/>
+  <map modelId="65" generatedId="148"/>
+  <map modelId="64" generatedId="147"/>
+  <map modelId="62" generatedId="146"/>
+  <map modelId="61" generatedId="145"/>
+  <map modelId="60" generatedId="144"/>
+  <map modelId="59" generatedId="143"/>
+  <map modelId="58" generatedId="142"/>
+  <map modelId="57" generatedId="141"/>
+  <map modelId="55" generatedId="140"/>
+  <map modelId="54" generatedId="139"/>
+  <map modelId="53" generatedId="138"/>
+  <map modelId="52" generatedId="137"/>
+  <map modelId="51" generatedId="136"/>
+  <map modelId="50" generatedId="135"/>
+  <map modelId="49" generatedId="134"/>
+  <map modelId="48" generatedId="133"/>
+  <map modelId="47" generatedId="132"/>
+  <map modelId="46" generatedId="131"/>
+  <map modelId="45" generatedId="130"/>
+  <map modelId="44" generatedId="129"/>
+  <map modelId="43" generatedId="128"/>
+  <map modelId="42" generatedId="127"/>
+  <map modelId="40" generatedId="126"/>
+  <map modelId="39" generatedId="125"/>
+  <map modelId="38" generatedId="124"/>
+  <map modelId="37" generatedId="123"/>
+  <map modelId="36" generatedId="122"/>
+  <map modelId="35" generatedId="121"/>
+  <map modelId="34" generatedId="120"/>
+  <map modelId="33" generatedId="119"/>
+  <map modelId="32" generatedId="118"/>
+  <map modelId="31" generatedId="117"/>
+  <map modelId="30" generatedId="116"/>
+  <map modelId="29" generatedId="115"/>
+  <map modelId="28" generatedId="114"/>
+  <map modelId="63" generatedId="113"/>
+  <map modelId="98" generatedId="113" role="memory"/>
+  <map modelId="56" generatedId="112"/>
+  <map modelId="97" generatedId="112" role="memory"/>
+  <map modelId="41" generatedId="111"/>
+  <map modelId="94" generatedId="111" role="memory"/>
+  <map modelId="95" generatedId="110" role="init"/>
+  <map modelId="96" generatedId="110" role="init"/>
+  <map modelId="99" generatedId="110" role="init"/>
+  <map modelId="27" generatedId="109"/>
+  <map modelId="24" generatedId="108" role="context-type"/>
+  <map modelId="24" generatedId="100" role="interface-file"/>
+  <map modelId="24" generatedId="105" role="cycle-method"/>
+  <map modelId="23" generatedId="227"/>
+  <map modelId="22" generatedId="226"/>
+  <map modelId="21" generatedId="225"/>
+  <map modelId="20" generatedId="224"/>
+  <map modelId="19" generatedId="223"/>
+  <map modelId="18" generatedId="222"/>
+  <map modelId="17" generatedId="221"/>
+  <map modelId="16" generatedId="220"/>
+  <map modelId="15" generatedId="219"/>
+  <map modelId="2" generatedId="216"/>
+  <map modelId="1" generatedId="215"/>
+  <map modelId="12" generatedId="213"/>
+  <map modelId="11" generatedId="214"/>
+  <map modelId="13" generatedId="212"/>
+  <map modelId="10" generatedId="211"/>
+  <map modelId="9" generatedId="210"/>
+  <map modelId="8" generatedId="209"/>
+  <map modelId="7" generatedId="208"/>
+  <map modelId="6" generatedId="207"/>
+  <map modelId="5" generatedId="206"/>
+  <map modelId="4" generatedId="205"/>
+  <map modelId="3" generatedId="204"/>
+</mapping>
+<!--$******* SCADE Suite KCG 32-bit 6.6.1 beta (build i1) ********
+** mapping.xml
+** Generation date: 2026-12-01T20:07:09
+*************************************************************$-->
