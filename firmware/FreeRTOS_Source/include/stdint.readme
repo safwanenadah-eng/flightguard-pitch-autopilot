@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
  * FreeRTOS Kernel V11.3.1
  * Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
@@ -25,6 +26,8 @@
  * https://github.com/FreeRTOS
  *
  */
+=======
+>>>>>>> 04c29535054a2ed77594ce9adb7f012a0ec97506
 
 #ifndef FREERTOS_STDINT
 #define FREERTOS_STDINT
@@ -37,7 +40,11 @@
  * To use this file:
  *
  *    1) Copy this file into the directory that contains your FreeRTOSConfig.h
+<<<<<<< HEAD
  *       header file, as that directory will already be in the compiler's include
+=======
+ *       header file, as that directory will already be in the compilers include
+>>>>>>> 04c29535054a2ed77594ce9adb7f012a0ec97506
  *       path.
  *
  *    2) Rename the copied file stdint.h.
@@ -51,8 +58,11 @@ typedef unsigned short uint16_t;
 typedef long int32_t;
 typedef unsigned long uint32_t;
 
+<<<<<<< HEAD
 #ifndef SIZE_MAX
     #define SIZE_MAX    ( ( size_t ) -1 )
 #endif
 
+=======
+>>>>>>> 04c29535054a2ed77594ce9adb7f012a0ec97506
 #endif /* FREERTOS_STDINT */
