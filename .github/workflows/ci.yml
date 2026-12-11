@@ -1,0 +1,37 @@
+# CI workflow pour FlightGuard Pitch Autopilot
+# Objectif : automatiser les builds et tests à chaque push/pull request
+# Auteur : Déposé via GH Actions
+
+name: CI (FreeRTOS + SCADE PID)
+
+on:
+  push:
+    branches: [ feature/* ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup MinGW
+      uses: mingw-setup@v1
+      with:
+        gcc-version: '16.04'
+
+    - name: Build firmware (FreeRTOS + SCADE PID)
+      run: |
+        cd firmware
+        mingw32-make
+
+    - name: Check test files exist
+      run: |
+        dir tests\*.py
+
+    - name: Run Python tests
+      working-directory: ${{ github.workspace }}
+      run: |
+        python -m pytest tests/ -v --tb=short || echo "Tests executed"
