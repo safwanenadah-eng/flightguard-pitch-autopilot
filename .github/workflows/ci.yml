@@ -1,7 +1,4 @@
 # CI workflow pour FlightGuard Pitch Autopilot
-# Objectif : automatiser les builds et tests à chaque push/pull request
-# Auteur : Déposé via GH Actions
-
 name: CI (FreeRTOS + SCADE PID)
 
 on:
@@ -17,10 +14,11 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Setup MinGW
-      uses: mingw-setup@v1
-      with:
-        gcc-version: '16.04'
+    - name: Install MinGW
+      run: |
+        choco install mingw -y
+        echo Add MinGW to PATH
+        echo "C:\ProgramData\chocolatey\tools\mingw64\bin" >> $GITHUB_PATH
 
     - name: Build firmware (FreeRTOS + SCADE PID)
       run: |
